@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para el amor de mi vida 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #ff4b7d, #ff9a9e);
+        color: #4b0026;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    .card {
+        background: #fff0f5;
+        padding: 25px;
+        border-radius: 20px;
+        max-width: 350px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .heart {
+        font-size: 80px;
+        animation: latido 1s infinite;
+    }
+
+    @keyframes latido {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    .mensaje {
+        font-size: 16px;
+        margin: 15px 0;
+    }
+
+    .contador {
+        margin-top: 15px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="mensaje">
+        Para el amor de mi vida 💕<br><br>
+        Si pudiera elegir un lugar seguro,<br>
+        sería a tu lado.<br><br>
+        Cuanto más tiempo estoy contigo,<br>
+        más te amo.<br><br>
+        — I Love You!
+    </div>
+
+    <div class="heart">❤️</div>
+
+    <div class="contador">
+        Mi amor por ti comenzó hace:<br>
+        <span id="tiempo"></span>
+    </div>
+</div>
+
+<script>
+    // 🔴 CAMBIA ESTA FECHA
+    const inicio = new Date("2024-02-21T00:00:00");
+
+    function actualizarTiempo() {
+        const ahora = new Date();
+        const diff = ahora - inicio;
+
+        const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutos = Math.floor((diff / (1000 * 60)) % 60);
+        const segundos = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("tiempo").innerHTML =
+            `${dias} días ${horas} horas ${minutos} minutos ${segundos} segundos`;
+    }
+
+    setInterval(actualizarTiempo, 1000);
+    actualizarTiempo();
+</script>
+
+</body>
+</html>
